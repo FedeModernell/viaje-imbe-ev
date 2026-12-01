@@ -29,7 +29,25 @@ label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}la
 pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;font:14px/1.5 var(--text)}
 button{font:600 14px var(--text);background:var(--road);color:var(--bg);border:0;padding:8px 14px;border-radius:4px;cursor:pointer}
 </style>
-<style>body{margin:0}ol.ruta li{padding-bottom:18px}ol.ruta p{margin:4px 0}</style></head><body><main>
+<style>body{margin:0}ol.ruta p{margin:4px 0}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* paleta playera: mar, cielo y sol */
+:root{--bg:#eaf6fb;--card:#fff;--fg:#17324d;--mut:#4d6880;--line:#cde5f0;--road:#0a72a8;--warn:#6b4700;--warnbg:#fff0bf;--chip:#dcf3ee;--sun:#ffb938;--disp:Nunito,system-ui,sans-serif;--text:Nunito,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10222f;--card:#19313f;--fg:#e8f5fb;--mut:#a9c5d4;--line:#2c4a5c;--road:#6fd0f5;--warn:#ffe09a;--warnbg:#41351a;--chip:#1f4a47;color-scheme:dark}}
+body{background:var(--bg);font-size:16px}
+h1,h2,h3{font-weight:800}h1{font-size:2.1rem}h2{font-size:1.4rem;border:0;margin-top:30px}h3{font-size:1.15rem}
+h2::after{content:"";display:block;width:48px;height:5px;margin-top:6px;border-radius:5px;background:var(--sun)}
+ol.ruta{border-left:4px dotted var(--road);padding-left:18px}
+ol.ruta li{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
+ol.ruta li:last-child{margin-bottom:0}
+ol.ruta li::before{left:-29px;top:20px;width:12px;height:12px;background:var(--sun);border:3px solid var(--bg)}
+.hora{font:800 .95rem var(--text)}
+.bat span{background:var(--chip);border:0;border-radius:99px;padding:3px 12px;font-weight:600;color:var(--fg)}
+.alert{border:0;border-radius:16px}
+main>ul{background:var(--card);border-radius:16px;padding:14px 16px 14px 34px}main>ul li{margin:5px 0}
+main>p>a:only-child,main>h2>a{display:inline-block;text-decoration:none;font-weight:800}
+main>h2>a{background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
+</style></head><body><main>
 <p><a href="./">← Elegir versión</a></p>
 <h1>Durmiendo</h1><p class="mut">Salida sábado 2 a las 5:00 · llegada domingo 3 cerca de las 8:45 · 941 km · 4 cargas</p>
 <div class="alert"><b>Se llega a Treinta y Tres con 10% estimado.</b> Son unas 14 horas el sábado. Si se atrasan o están cansados, duerman en Pelotas.</div>
