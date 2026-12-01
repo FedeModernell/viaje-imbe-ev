@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Imbé durmiendo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: una columna; la ruta es una línea de paradas, como una hoja de ruta */
+:root{--bg:#f4f7f5;--card:#fff;--fg:#14231d;--mut:#51655c;--line:#cdd9d2;--road:#0b6b45;--warn:#8a4b00;--warnbg:#fff1d6;
+--disp:'Barlow Condensed','Arial Narrow',sans-serif;--text:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--text)}
+main{max-width:760px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2.6rem}h2{font-size:1.7rem;margin-top:36px;padding-bottom:6px;border-bottom:3px solid var(--road)}h3{font-size:1.35rem;margin-top:4px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:20px}a{color:var(--road)}.mut{color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav a{border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-decoration:none;background:var(--card)}
+.alert{background:var(--warnbg);color:var(--warn);padding:12px 14px;margin-top:16px;border:1px solid currentColor}
+.alert a{color:inherit}
+ol.ruta{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:4px solid var(--road)}
+ol.ruta li{position:relative;padding:0 0 24px}
+ol.ruta li::before{content:"";position:absolute;left:-31px;top:4px;width:10px;height:10px;background:var(--bg);border:3px solid var(--road);border-radius:50%}
+ol.ruta li.drive{color:var(--mut)}ol.ruta li.drive::before{width:4px;height:4px;left:-28px;top:8px;background:var(--mut);border-color:var(--mut)}
+.hora{font:700 1.1rem var(--disp);color:var(--road);font-variant-numeric:tabular-nums}
+.bat{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0;font-variant-numeric:tabular-nums}
+.bat span{background:var(--card);border:1px solid var(--line);padding:3px 9px;color:var(--fg)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}label input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--road)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;font:14px/1.5 var(--text)}
+button{font:600 14px var(--text);background:var(--road);color:var(--bg);border:0;padding:8px 14px;border-radius:4px;cursor:pointer}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<main>
+<p><a href="./">← Elegir versión</a></p>
+<h1>Montevideo → Imbé en eléctrico</h1>
+<p class="mut">2 y 3 de enero de 2027 · salida el sábado a las 5:00 · noche cerca de Porto Alegre · BYD Yuan Plus y GAC Aion V · unos 941 km por Río Branco · 4 paradas<br><b>Llegada a Imbé: domingo 3, cerca de las 8:45.</b> Información revisada el 1/12/2026.</p>
+<nav><a href="#ok">Antes de arrancar</a><a href="#ruta">Recorrido</a><a href="#control">Control de batería</a><a href="#planb">Plan B</a><a href="#vuelta">Vuelta</a><a href="#antes">Checklist</a><a href="#datos">Teléfonos y costos</a></nav>
+
+<h2 id="ok">Antes de arrancar: confirmar esto</h2>
+<div data-g="s"><label><input type="checkbox">La Policía Federal de Brasil atiende cuando van a llegar (cerca de las 11:00) y dónde</label><label><input type="checkbox">El cargador de Treinta y Tres funciona. <b>Sin esto no salgan con este plan</b></label><label><input type="checkbox">Reserva para la noche del 2 en Porto Alegre o Gravataí, y reserva de Imbé con hora de entrada temprana el 3</label><label><input type="checkbox">Panda, TriCharge en Pelotas y Eldorado (o sus respaldos) funcionan</label><label><input type="checkbox">Dos conductores descansados en cada auto. Es un sábado de unas 14 horas hasta el alojamiento. Con uno solo, hagan noche en Pelotas</label><label><input type="checkbox">Los dos autos al 100%, y Carta Verde, documentos, roaming y apps probadas</label></div>
+<div class="alert"><b>Margen elegido: llegar con 10%</b> (unos 30 km). Las horas y los porcentajes son estimaciones, con unos 90 km/h y sin colas, cargando los dos a la vez. Si se turnan en un conector, sumen 2 a 3 horas. No hay prueba en tiempo real de que los cargadores funcionen.</div>
+<p class="mut">Base: Yuan Plus de 60,5 kWh, unos 320 km. Aion V Max de 75 kWh, unos 400 km. Si la Aion es la Plus (64,5 kWh), usen para ella los valores de la Yuan.</p>
+
+<h2 id="ruta">El recorrido</h2>
+<ol class="ruta">
+<li><div class="hora">Sábado 2 · 05:00</div><h3>Salida de Montevideo</h3><div class="bat"><span>Yuan 100%</span><span>Aion 100%</span></div></li>
+<li class="drive">Av. de las Instrucciones → Ruta 102 (Perimetral) → Ruta 8. Empiezan temprano: velocidad tranquila, atención a animales y cambien de conductor si hay sueño.</li>
+<li><div class="hora">06:25 · km 119</div><h3>Minas: control, sin parada prevista</h3>
+<p>Para seguir sin cargar, la Yuan necesita <b>63% o más</b> y el auto tiene que prever 10% o más en Treinta y Tres. Si no se cumple, carguen en Minas hasta 80%.</p>
+<p>Plaza Rivera (Roosevelt e Ituzaingó), UTE, CCS2 de 60 kW. Respaldos: ANCAP Minas, Plaza Las Delicias o Parque de Minas (<a href="https://voltiva.uy/operadores/ute/">listado</a>). No verifiqué su horario.</p></li>
+<li class="drive">Seguir por Ruta 8 · 166 km</li>
+<li><div class="hora">08:25–09:20 · km 285</div><h3>Parada 1: Treinta y Tres</h3><div class="bat"><span>Yuan 10 → 75%</span><span>Aion 29 → 75%</span></div>
+<p>UTE, Vieja Usina. Las fuentes no coinciden en dirección ni potencia (50 o 60 kW): usen la ubicación de la app UTE Mueve. Con un solo conector libre, carga primero la Yuan.<br><b>No tengo un respaldo rápido confirmado.</b> Una crónica de viaje menciona un cargador en una rotonda de la avenida norte; no confirmé si es otro.</p></li>
+<li class="drive">Ruta 8 / empalme por Ruta 17 → Ruta 18 → Ruta 26 hasta Río Branco · 125 km. Sigan el GPS en los empalmes. En agosto hubo reportes de inundaciones en este corredor.</li>
+<li><div class="hora">10:50–12:20 · km 410</div><h3>Parada 2: Panda y frontera</h3><div class="bat"><span>Yuan 36 → 90%</span><span>Aion 44 → 90%</span></div>
+<p><b>1. Enchufar</b> en Panda: UTE, CCS2 de 60 kW. Respaldo: <a href="https://carregados.com.br/estacoes/estacao-posto-panamericano-2362">Posto Panamericano, Jaguarão</a>, BR-116, 1 CCS2, figura gratis.<br>
+<b>2. Salida de Uruguay:</b> según un <a href="https://www.inalog.org.uy/wp-content/uploads/2024/06/Informe_Pasos_de_Frontera_Abr-2024.pdf">informe de 2024</a>, se hace en el recinto viejo, a la entrada de Río Branco (indica atención 24 h), o en la oficina del edificio del free shop (sin horario confirmado). Consulten ahí también por los vehículos.<br>
+<b>3. Entrada a Brasil:</b> Policía Federal, en el centro de Jaguarão. Horario sin confirmar. <b>No sigan sin registrar la entrada.</b></p>
+<p>Dejen margen en la batería si van a moverse mientras el otro auto carga. El horario incluye 90 minutos para carga, trámites y comida; es una suposición.</p></li>
+<li class="drive">Puente → Jaguarão → BR-116 hacia Pelotas · 144 km contados desde Río Branco. En Brasil la hora es la misma.</li>
+<li><div class="hora">14:05–15:10 · km 554</div><h3>Parada 3: Pelotas, carga y descanso</h3><div class="bat"><span>Yuan 45 → 95%</span><span>Aion 54 → 95%</span></div>
+<p><a href="https://carregados.com.br/estacoes/estacao-tricharge-eletropostos-10622">TriCharge</a>, Av. Ferreira Viana 1457: figura con 2 CCS2 de 80 kW (otra ficha muestra 1). R$ 1,80–1,99/kWh según la ficha. <a href="https://pay.tricharge.com.br/station/1">Pago web</a>.<br><b>Respaldo:</b> <a href="https://carregados.com.br/estacoes/estacao-paradouro-barragem-2350">Paradouro Barragem</a>, BR-116 1520, 1 CCS2 de 60 kW. El grupo también menciona HappCar y advierte colas en Uvel.<br><b>Lleguen al 95% en la Yuan.</b> Cargar el último tramo es más lento; si tarda más, esperen.</p></li>
+<li class="drive">BR-116 hacia Porto Alegre · 253 km. Es el tramo más delicado. A 90 km/h o menos.</li>
+<li><div class="hora">cerca de 16:45 · km 686</div><h3>Camaquã: control, sin parada prevista</h3>
+<p>La Yuan necesita <b>49% o más</b> para llegar a Eldorado con 10%. Si no, paren.<br>Paradouro Molon, BR-116 km 390, 80 kW (<a href="https://mapavolt.com.br/eletropostos/rs/camaqua">mapa</a>); respaldo St. Joseph, Av. José Loureiro da Silva 718, 40 kW. Los dos sin confirmar: revísenlos antes de salir de Pelotas.<br>Más adelante, <a href="https://carregados.com.br/estacoes/estacao-rota-mercosul-04-p%26d-aneel-ufsm-equatorial-2339">Casa Rural, Barra do Ribeiro</a>, km 334, unos 48 kW. El 2 es sábado y puede haber cola.</p></li>
+<li><div class="hora">18:15–19:05 · km 807</div><h3>Parada 4: Eldorado do Sul</h3><div class="bat"><span>Yuan 16 → 80%</span><span>Aion 32 → 80%</span></div>
+<p><a href="https://www.plugshare.com/location/1608816">Posto Buffon B05</a>, 80 kW, recomendado en el grupo en octubre. Otra ficha de un Buffon de Eldorado figura “em obras” y no pude abrir la del grupo.<br><b>Respaldo:</b> Casa Rural, antes de llegar. En Canoas, Iesa BYD (R. Jardim América 361, 50 kW) figura en el mapa, sin acceso confirmado y con desvío.</p></li>
+<li><div class="hora">cerca de 20:00</div><h3>Dormir en Porto Alegre o Gravataí</h3>
+<p>Datos del grupo (8/11): recomiendan el <b>Swan Generation</b> de Porto Alegre, con “cargador en la puerta”, y el <b>Intercity de Gravataí</b>, junto a un shopping y de camino a Imbé (no mencionaron cargador). También compartieron un <a href="https://es-l.airbnb.com/rooms/1399258392874889789">Airbnb en Porto Alegre con wallbox de 7 kW</a>. No verifiqué disponibilidad, precios ni cargadores, y no den por hecho que sirvan para dos autos.</p></li>
+<li><div class="hora">Domingo 3 · 07:00</div><h3>Salida hacia Imbé</h3><p>Salgan con la batería cerca de 80%. Si la Yuan tiene menos de 55%, carguen antes de salir. Saliendo a las 6:00 llegan cerca de las 7:45.</p></li>
+<li class="drive">BR-290 (Freeway, con peaje) hacia Osório → RS-030 hacia Tramandaí e Imbé · 134 km desde Eldorado; desde el hotel la distancia y la batería cambian un poco. Sigan el GPS.</li>
+<li><div class="hora">Domingo 3 · cerca de 08:45 · km 941</div><h3>Imbé</h3><div class="bat"><span>Yuan cerca de 38%</span><span>Aion cerca de 46%</span></div></li>
+</ol>
+
+<h2 id="control">Control de batería (Yuan)</h2>
+<p>Si en un control tienen menos que lo indicado, bajen la velocidad y carguen en el último punto confirmado. Vale siempre la predicción más baja, la del auto o esta.</p>
+<div class="tw"><table><tr><th>Punto</th><th>Prevista</th><th>Qué significa</th></tr>
+<tr><td>Minas, km 119</td><td>63%</td><td>Mínimo para seguir a Treinta y Tres</td></tr>
+<tr><td>Treinta y Tres, km 285</td><td>10%</td><td>Cargar a 75%</td></tr>
+<tr><td>Río Branco, km 410</td><td>36%</td><td>Cargar a 90%</td></tr>
+<tr><td>Pelotas, km 554</td><td>45%</td><td>Cargar a 95%</td></tr>
+<tr><td>Camaquã, km 686</td><td>54%</td><td>Si hay menos de 49%, cargar</td></tr>
+<tr><td>Eldorado, km 807</td><td>16%</td><td>Cargar a 80%</td></tr>
+<tr><td>Imbé, km 941</td><td>38%</td><td>Llegada</td></tr></table></div>
+
+<h2 id="planb">Plan B</h2>
+<ul>
+<li><b>Treinta y Tres sin confirmar:</b> posterguen o rehagan el plan antes de salir. Con 100% en Minas tampoco se llega a Panda con margen (son 291 km).</li>
+<li><b>Panda no funciona:</b> con 36% pueden buscar el Posto Panamericano de Jaguarão. Hagan los trámites en orden.</li>
+<li><b>Brasil no atiende al llegar:</b> esperen a que abra. No sigan.</li>
+<li><b>Atraso, sueño o cargadores caídos:</b> duerman en Pelotas. Saliendo el 3 a las 6:00 con 100% y una carga en Eldorado, llegarían cerca del mediodía. Tengan visto un alojamiento con cancelación gratis. Hotel Jacques Georges Tower, R. Alm. Barroso 2055, +55 53 3027-9100: figura 1 enchufe de 7 kW de uso restringido.</li>
+<li><b>Lluvia fuerte o viento en contra:</b> agreguen la carga en Minas y paren en Camaquã.</li>
+</ul>
+
+<h3>Cargar en Imbé y la zona</h3>
+<div class="tw"><table><tr><th>Lugar</th><th>Datos publicados</th></tr>
+<tr><td><a href="https://carregados.com.br/estacoes/estacao-posto-jam-2229">Posto Jam Imbé</a>, Av. Paraguassú 3108, +55 51 99826-2698</td><td>1 CCS2, 40 kW, R$ 2,60. Última reseña vista: julio 2026, puntaje 1.</td></tr>
+<tr><td><a href="https://carregados.com.br/estacoes/estacao-posto-jam-tramandai-chargerpoint-625823">Posto Jam Tramandaí</a>, R. Jorge Enéas Sperb 137</td><td>1 CCS2, 40 kW, R$ 2,60. Última reseña vista: enero 2026, puntaje 1.</td></tr>
+<tr><td><a href="https://mapavolt.com.br/eletropostos/rs/osorio">Shell Posto Becker, Osório</a>, BR-101 1768</td><td>150 kW, R$ 2,75. Sin confirmación reciente.</td></tr></table></div>
+<p>Pidan un alojamiento que confirme por escrito la carga de los dos autos. No usen la térmica de la ducha ni una instalación sin revisar por un electricista.</p>
+
+<h2 id="vuelta">Vuelta (fecha a definir)</h2>
+<p>Esta tabla usa 6 paradas y más margen que la ida.</p>
+<div class="alert"><b>No salgan de Imbé con la batería con la que llegaron.</b> Los dos tienen que salir con 85% o más.</div>
+<div class="tw"><table><tr><th>Parada</th><th>km</th><th>Yuan: llega → carga</th><th>Aion: llega → carga</th></tr>
+<tr><td>Salida de Imbé</td><td>0</td><td>85%</td><td>85%</td></tr>
+<tr><td>Eldorado do Sul</td><td>134</td><td>43 → 85%</td><td>51 → 85%</td></tr>
+<tr><td>Camaquã</td><td>121</td><td>47 → 85%</td><td>55 → 85%</td></tr>
+<tr><td>Pelotas (noche)</td><td>132</td><td>44 → 100%</td><td>52 → 100%</td></tr>
+<tr><td>Panda, Río Branco</td><td>144</td><td>55 → 90%</td><td>64 → 90%</td></tr>
+<tr><td>Treinta y Tres</td><td>125</td><td>51 → 85%</td><td>59 → 85%</td></tr>
+<tr><td>Minas</td><td>166</td><td>33 → 70%</td><td>43 → 70%</td></tr>
+<tr><td>Prado</td><td>119</td><td>33%</td><td>40%</td></tr></table></div>
+
+<h2 id="antes">Checklist</h2>
+<h3>En diciembre</h3>
+<div data-g="a"><label><input type="checkbox">Llamar a las dos oficinas de migración</label><label><input type="checkbox">Reservar en Imbé, con carga confirmada</label><label><input type="checkbox">Carta Verde para las fechas completas, mejor impresa</label><label><input type="checkbox">Cédula o pasaporte (menores y permisos, si viajan), libreta de conducir y libreta de cada auto</label><label><input type="checkbox">Si el auto no está a nombre de quien viaja, o tiene leasing o prenda, preguntar qué autorización piden</label><label><input type="checkbox">Instalar desde las tiendas oficiales: UTE Mueve, Tupi, PlugShare, HappCar, Zletric, Voltta, On-Charge</label><label><input type="checkbox">Probar cuentas y pagos; evaluar la tarjeta física de UTE</label><label><input type="checkbox">Roaming o eSIM en los dos teléfonos y seguro médico de viaje</label></div>
+<h3>Del 26/12 al 1/1</h3>
+<div data-g="b"><label><input type="checkbox">Revisar comentarios recientes de cada parada y respaldo, y preguntar en el grupo (tema Viajes)</label><label><input type="checkbox">Revisar tarifa UTE 2027, pronóstico, inundaciones y cortes en la ruta</label><label><input type="checkbox">Presión de neumáticos para auto cargado, auxilio o kit</label><label><input type="checkbox">Cargador portátil, adaptador brasileño de 20 A, alargue apto, tarjetas de respaldo</label><label><input type="checkbox">El viernes 1: cargar al 100%, preparar agua, comida y un bolso aparte para la noche del 2, dormir temprano</label></div>
+<p><b>Tupi:</b> según el grupo, sin CPF se paga con “Añadir saldo”, y funciona mejor con datos móviles. <b>No usen los CPF publicados en el grupo</b> ni inventen uno.</p>
+
+<h2 id="datos">Teléfonos, mensajes y costos</h2>
+<p>Migración Río Branco: <b>2030 1922</b> (no sé si atienden de noche). Policía Federal Jaguarão: <b>+55 53 3266-9000</b> (número hallado en una búsqueda; no comprobé que atienda este trámite).<br>Emergencias: Uruguay <b>911</b>. Brasil: Policía <b>190</b>, SAMU <b>192</b>, bomberos <b>193</b>, Policía Rodoviaria Federal <b>191</b>. Zletric: <b>0800 335 0034</b>.</p>
+<h3>Para preguntar por migración</h3>
+<pre id="m3">Olá! Somos turistas uruguaios, de carro. No sábado 2 de janeiro, qual é o horário para fazer a entrada no Brasil, e em qual endereço?</pre><p><button data-c="m3">Copiar mensaje</button></p>
+<h3>Para el alojamiento de Imbé</h3>
+<pre id="m1">Olá! Vamos viajar com dois carros 100% elétricos. É possível carregar na casa? Qual é a voltagem, o tipo de tomada e a amperagem do circuito? Pode ser os dois carros? Tem custo adicional? Obrigado!</pre><p><button data-c="m1">Copiar mensaje</button></p>
+<h3>Costo de carga de ida, por auto (con los porcentajes de la Yuan)</h3>
+<div class="tw"><table><tr><th>Tramo</th><th>Energía</th><th>Estimado</th></tr>
+<tr><td>Treinta y Tres y Panda</td><td>unos 72 kWh</td><td>unos $ 1.100</td></tr>
+<tr><td>Pelotas y Eldorado</td><td>unos 69 kWh</td><td>unos R$ 125–190</td></tr></table></div>
+<p>No incluye la carga en casa, pérdidas, cargos por espera ni peajes. <a href="https://portal.ute.com.uy/movilidad-sostenible-carga">UTE en 2026</a>: $ 132,9 por carga más $ 11,8 por kWh; la tarifa de enero no está confirmada. Para Brasil usé R$ 1,80–2,75 por kWh. En marzo <a href="https://estradas.com.br/cinco-pedagios-nas-brs-116-rs-e-392-rs-deixam-de-cobrar-tarifas-com-fim-da-concessao-da-ecosul/">se dejó de cobrar peaje en la BR-116 del sur</a>; confirmen si sigue así.</p>
+<p class="mut">Fuentes: grupo Eléctricos Uruguay (revisión parcial), fichas enlazadas y un calculador de rutas con puntos aproximados.</p>
+</main>
+<script>
+document.querySelectorAll('[data-g]').forEach(g=>g.querySelectorAll('input').forEach((c,i)=>{const k='v3-'+g.dataset.g+i;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+c.addEventListener('change',()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}})}));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const el=document.getElementById(b.dataset.c);
+const sel=()=>{const r=document.createRange();r.selectNodeContents(el);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='Seleccionado: copialo'};
+try{navigator.clipboard.writeText(el.textContent).then(()=>b.textContent='Copiado',sel)}catch(e){sel()}}));
+</script>
+
+</body>
+</html>

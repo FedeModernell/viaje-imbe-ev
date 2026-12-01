@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Montevideo a Imbé</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: una columna; la ruta es una línea de paradas, como una hoja de ruta */
+:root{--bg:#f4f7f5;--card:#fff;--fg:#14231d;--mut:#51655c;--line:#cdd9d2;--road:#0b6b45;--warn:#8a4b00;--warnbg:#fff1d6;
+--disp:'Barlow Condensed','Arial Narrow',sans-serif;--text:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--text)}
+main{max-width:760px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2.6rem}h2{font-size:1.7rem;margin-top:36px;padding-bottom:6px;border-bottom:3px solid var(--road)}h3{font-size:1.35rem;margin-top:4px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:20px}a{color:var(--road)}.mut{color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav a{border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-decoration:none;background:var(--card)}
+.alert{background:var(--warnbg);color:var(--warn);padding:12px 14px;margin-top:16px;border:1px solid currentColor}
+.alert a{color:inherit}
+ol.ruta{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:4px solid var(--road)}
+ol.ruta li{position:relative;padding:0 0 24px}
+ol.ruta li::before{content:"";position:absolute;left:-31px;top:4px;width:10px;height:10px;background:var(--bg);border:3px solid var(--road);border-radius:50%}
+ol.ruta li.drive{color:var(--mut)}ol.ruta li.drive::before{width:4px;height:4px;left:-28px;top:8px;background:var(--mut);border-color:var(--mut)}
+.hora{font:700 1.1rem var(--disp);color:var(--road);font-variant-numeric:tabular-nums}
+.bat{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0;font-variant-numeric:tabular-nums}
+.bat span{background:var(--card);border:1px solid var(--line);padding:3px 9px;color:var(--fg)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}label input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--road)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;font:14px/1.5 var(--text)}
+button{font:600 14px var(--text);background:var(--road);color:var(--bg);border:0;padding:8px 14px;border-radius:4px;cursor:pointer}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<main>
+<h1>Montevideo → Imbé en eléctrico</h1>
+<p class="mut">BYD Yuan Plus y GAC Aion V · unos 941 km por Río Branco · enero 2027. Horarios estimados, sin colas y cargando los dos a la vez.</p>
+<h2><a href="durmiendo.html">Durmiendo (recomendada) →</a></h2>
+<p>Salida el 2 a las 5:00, noche en Porto Alegre o Gravataí y llegada el 3 cerca de las <b>8:45</b>.</p>
+<h2><a href="sin-dormir.html">Sin dormir →</a></h2>
+<p>Salida el 2 a las 16:00, toda la noche manejando y llegada el 3 cerca de las <b>7:45</b>. Más riesgo: dos conductores por auto y horarios nocturnos sin verificar.</p>
+</main>
+</body>
+</html>
