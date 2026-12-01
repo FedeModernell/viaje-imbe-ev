@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Imbé durmiendo con más margen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: una columna; la ruta es una línea de paradas, como una hoja de ruta */
+:root{--bg:#f4f7f5;--card:#fff;--fg:#14231d;--mut:#51655c;--line:#cdd9d2;--road:#0b6b45;--warn:#8a4b00;--warnbg:#fff1d6;
+--disp:'Barlow Condensed','Arial Narrow',sans-serif;--text:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--text)}
+main{max-width:760px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:2.6rem}h2{font-size:1.7rem;margin-top:36px;padding-bottom:6px;border-bottom:3px solid var(--road)}h3{font-size:1.35rem;margin-top:4px}
+p{margin:8px 0}ul{margin:8px 0;padding-left:20px}a{color:var(--road)}.mut{color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav a{border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-decoration:none;background:var(--card)}
+.alert{background:var(--warnbg);color:var(--warn);padding:12px 14px;margin-top:16px;border:1px solid currentColor}
+.alert a{color:inherit}
+ol.ruta{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:4px solid var(--road)}
+ol.ruta li{position:relative;padding:0 0 24px}
+ol.ruta li::before{content:"";position:absolute;left:-31px;top:4px;width:10px;height:10px;background:var(--bg);border:3px solid var(--road);border-radius:50%}
+ol.ruta li.drive{color:var(--mut)}ol.ruta li.drive::before{width:4px;height:4px;left:-28px;top:8px;background:var(--mut);border-color:var(--mut)}
+.hora{font:700 1.1rem var(--disp);color:var(--road);font-variant-numeric:tabular-nums}
+.bat{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0;font-variant-numeric:tabular-nums}
+.bat span{background:var(--card);border:1px solid var(--line);padding:3px 9px;color:var(--fg)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}label input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--road)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;font:14px/1.5 var(--text)}
+button{font:600 14px var(--text);background:var(--road);color:var(--bg);border:0;padding:8px 14px;border-radius:4px;cursor:pointer}
+</style>
+<style>body{margin:0}ol.ruta p{margin:4px 0}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* paleta playera: mar, cielo y sol */
+:root{color-scheme:light;--bg:#eaf6fb;--card:#fff;--fg:#17324d;--mut:#4d6880;--line:#cde5f0;--road:#0a72a8;--warn:#6b4700;--warnbg:#fff0bf;--chip:#dcf3ee;--sun:#ffb938;--disp:Nunito,system-ui,sans-serif;--text:Nunito,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10222f;--card:#19313f;--fg:#e8f5fb;--mut:#a9c5d4;--line:#2c4a5c;--road:#6fd0f5;--warn:#ffe09a;--warnbg:#41351a;--chip:#1f4a47;color-scheme:dark}}
+body{background:var(--bg);font-size:16px}
+h1,h2,h3{font-weight:800}h1{font-size:2.1rem}h2{font-size:1.4rem;border:0;margin-top:30px}h3{font-size:1.15rem}
+h2::after{content:"";display:block;width:48px;height:5px;margin-top:6px;border-radius:5px;background:var(--sun)}
+ol.ruta{border-left:4px dotted var(--road);padding-left:18px}
+ol.ruta li{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
+ol.ruta li:last-child{margin-bottom:0}
+ol.ruta li::before{left:-29px;top:20px;width:12px;height:12px;background:var(--sun);border:3px solid var(--bg)}
+.hora{font:800 .95rem var(--text)}
+.bat span{background:var(--chip);border:0;border-radius:99px;padding:3px 12px;font-weight:600;color:var(--fg)}
+.alert{border:0;border-radius:16px}
+main>ul{background:var(--card);border-radius:16px;padding:14px 16px 14px 34px}main>ul li{margin:5px 0}
+main>p>a:only-child,main>h2>a{display:inline-block;text-decoration:none;font-weight:800}
+main>h2>a{background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
+</style></head><body><main>
+<p><a href="./">← Volvemos a las versiones</a></p>
+<h1>Durmiendo con más margen</h1><p class="mut">Salimos el sábado 2 a las 8:00 · llegamos el domingo 3 cerca de las 15:15 · 941 km · 6 cargas</p>
+<div class="alert"><b>Cargamos en seis paradas y llegamos a cada una con al menos 38%.</b> Si un cargador falla, tenemos batería para llegar al respaldo sin apuro. Cargamos más veces que en la otra versión durmiendo, pero con paradas más cortas.</div>
+<ol class="ruta"><li><div class="hora">Sáb. 08:00</div><h3>Salimos de Montevideo</h3><div class="bat"><span>Yuan 100%</span><span>Aion 100%</span></div><p>Tomamos Ruta 102 → Ruta 8.</p></li><li><div class="hora">09:25–09:50</div><h3>1. Minas</h3><div class="bat"><span>Yuan 63 → 90%</span><span>Aion 70 → 90%</span></div><p>Cargamos en Plaza Rivera (UTE). Es una carga corta para llegar con margen a Treinta y Tres.</p></li><li><div class="hora">11:50–12:30</div><h3>2. Treinta y Tres</h3><div class="bat"><span>Yuan 38 → 85%</span><span>Aion 48 → 85%</span></div><p>Cargamos en UTE Vieja Usina; la buscamos en UTE Mueve. Si falla, esperamos y reintentamos con la batería que nos queda, sin apuro.</p></li><li><div class="hora">14:00–15:30</div><h3>3. Panda y frontera</h3><div class="bat"><span>Yuan 46 → 85%</span><span>Aion 54 → 85%</span></div><p>Cargamos en Panda (UTE). Nuestro respaldo: <a href="https://carregados.com.br/estacoes/estacao-posto-panamericano-2362">Posto Panamericano, Jaguarão</a>.</p><p>Hacemos la salida de Uruguay en Río Branco y <b>la entrada a Brasil con la Policía Federal, en el centro de Jaguarão.</b></p></li><li><div class="hora">17:15–18:30</div><h3>4. Pelotas</h3><div class="bat"><span>Yuan 40 → 100%</span><span>Aion 49 → 100%</span></div><p>Cargamos en <a href="https://carregados.com.br/estacoes/estacao-tricharge-eletropostos-10622">TriCharge</a>, Av. Ferreira Viana 1457. Nuestro respaldo: <a href="https://carregados.com.br/estacoes/estacao-paradouro-barragem-2350">Paradouro Barragem</a>, BR-116 1520.</p></li><li><div class="hora">desde las 18:30</div><h3>Dormimos en Pelotas</h3><div class="bat"><span>Salimos con 100%</span></div><p>Buscamos hotel en Pelotas. El domingo salimos a las 9:00; si hay cargador en el hotel, completamos ahí.</p></li><li><div class="hora">Dom. 10:35–11:00</div><h3>5. Camaquã</h3><div class="bat"><span>Yuan 59 → 85%</span><span>Aion 67 → 85%</span></div><p>Cargamos en <a href="https://mapavolt.com.br/eletropostos/rs/camaqua">Paradouro Molon</a>, BR-116 km 390 (sin confirmar). Si no anda, seguimos a <a href="https://carregados.com.br/estacoes/estacao-rota-mercosul-04-p%26d-aneel-ufsm-equatorial-2339">Casa Rural</a>, km 334: llegamos con unos 40%.</p></li><li><div class="hora">12:30–13:30</div><h3>6. Eldorado do Sul</h3><div class="bat"><span>Yuan 47 → 90%</span><span>Aion 55 → 90%</span></div><p>Cargamos en <a href="https://www.plugshare.com/location/1608816">Posto Buffon B05</a>, que tenemos que confirmar. Nuestro respaldo es Casa Rural, antes de llegar.</p><p>Aprovechamos esta parada para almorzar.</p></li><li><div class="hora">Dom. 15:15</div><h3>Llegamos a Imbé</h3><div class="bat"><span>Yuan ~48%</span><span>Aion ~56%</span></div><p>Vamos por la Freeway (BR-290, con peaje) y la RS-030. Nos quedan unos 45 minutos antes de las 16:00.</p></li></ol>
+<p class="mut">Calculamos a unos 90 km/h, sin colas y cargando los dos autos a la vez. Si nos turnamos, sumamos 2 a 3 h. Calculamos la batería para la BYD Yuan Plus y la GAC Aion V Max. No verificamos los cargadores en tiempo real.</p>
+
+<h2>Antes de salir, nos toca</h2>
+<ul>
+<li>Confirmamos Treinta y Tres (<b>sin eso, no usamos este plan</b>), las demás paradas y sus respaldos.</li>
+<li>Confirmamos el horario de la frontera: Migración Río Branco <b>2030 1922</b>; Policía Federal Jaguarão <b>+55 53 3266-9000</b> (no verificamos que ese número sirva para este trámite).</li>
+<li>Vamos con dos conductores por auto. Si tenemos sueño, paramos.</li>
+<li>Reservamos la noche del 2 en Pelotas y el alojamiento en Imbé, donde entramos a las <b>16:00</b>; confirmamos que podamos cargar los dos autos.</li>
+<li>Preparamos documentos, libreta de cada auto, Carta Verde, seguro médico y roaming.</li>
+<li>Instalamos UTE Mueve, Tupi y PlugShare. No usamos CPF ajenos ni inventados.</li>
+<li>Llevamos cargador portátil, adaptador brasileño de 20 A y un alargue apto.</li>
+</ul>
+
+<h2>Dónde podemos cargar en Imbé y cerca</h2>
+<ul>
+<li><a href="https://carregados.com.br/estacoes/estacao-posto-jam-2229">Posto Jam Imbé</a>, Av. Paraguassú 3108 · 40 kW, un conector.</li>
+<li><a href="https://carregados.com.br/estacoes/estacao-posto-jam-tramandai-chargerpoint-625823">Posto Jam Tramandaí</a> · 40 kW, un conector.</li>
+</ul>
+<p>En las últimas reseñas que vimos, ambos tenían puntaje 1, sin comentario.</p>
+
+<h2>Más recomendaciones</h2>
+<ul>
+<li><b>Cargamos antes de que haga falta.</b> Si en alguna parada vemos el cargador ocupado o roto, no esperamos con poca batería: seguimos al respaldo mientras todavía tenemos margen.</li>
+<li><b>Guardamos capturas</b> de cada cargador (dirección, potencia, teléfono) y los mapas sin conexión, porque en la ruta puede faltar señal.</li>
+<li><b>Salimos de Montevideo con 100%</b> y, si dormimos en Pelotas, cargamos a 100% esa noche.</li>
+<li><b>Manejamos a 90–100 km/h.</b> Cada 10 km/h de más gasta bastante batería. Revisamos la presión de los neumáticos antes de salir.</li>
+<li><b>Con dos autos, empezamos a cargar los dos juntos.</b> Si hay un solo cargador bueno, el que llega con menos batería carga primero.</li>
+<li><b>Llevamos efectivo en reales y tarjeta</b> para peajes, comida y cargadores que no aceptan la app.</li>
+<li><b>Preguntamos al seguro</b> si cubre grúa en Brasil y si traslada autos eléctricos, y anotamos el teléfono de asistencia.</li>
+<li><b>Descansamos cada 2 horas</b> y nos turnamos al volante. La parada para cargar es buena para estirar las piernas, comer y cambiar de conductor.</li>
+</ul>
+
+<h2>Vuelta</h2>
+<p>Salimos de Imbé con <b>85% o más</b>. Paramos en Eldorado → Camaquã → Pelotas (dormimos) → Panda → Treinta y Tres → Minas, y seguimos a Montevideo. Cargamos a 85% en cada parada, salvo Pelotas 100%, Panda 90% y Minas 70%.</p>
+
+<h2>Emergencias</h2>
+<p>Uruguay <b>911</b> · Brasil: Policía <b>190</b>, ambulancia <b>192</b>, bomberos <b>193</b>, Policía Rodoviaria <b>191</b>.</p>
+</main></body></html>
