@@ -1,55 +1,80 @@
 <!doctype html>
-<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="es" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a72a8">
 <title>Montevideo a Imbé</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap">
 <style>
-/* layout: una columna; la ruta es una línea de paradas, como una hoja de ruta */
-:root{--bg:#f4f7f5;--card:#fff;--fg:#14231d;--mut:#51655c;--line:#cdd9d2;--road:#0b6b45;--warn:#8a4b00;--warnbg:#fff1d6;
---disp:'Barlow Condensed','Arial Narrow',sans-serif;--text:Inter,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1512;--card:#162019;--fg:#e6efe9;--mut:#9db3a8;--line:#2c3d34;--road:#52c795;--warn:#ffc46b;--warnbg:#33260f;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--text)}
-main{max-width:760px;margin:auto;padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--disp);line-height:1.1;margin:0;text-wrap:balance}
-h1{font-size:2.6rem}h2{font-size:1.7rem;margin-top:36px;padding-bottom:6px;border-bottom:3px solid var(--road)}h3{font-size:1.35rem;margin-top:4px}
-p{margin:8px 0}ul{margin:8px 0;padding-left:20px}a{color:var(--road)}.mut{color:var(--mut)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}nav a{border:1px solid var(--line);padding:6px 12px;border-radius:4px;text-decoration:none;background:var(--card)}
-.alert{background:var(--warnbg);color:var(--warn);padding:12px 14px;margin-top:16px;border:1px solid currentColor}
+:root{color-scheme:light;--bg:#eef8fc;--card:#fff;--fg:#14304a;--mut:#5a7589;--line:#d4e8f1;--sea:#0a72a8;--deep:#0b4f7a;--sky:#4cc3d9;--sun:#ffb938;--coral:#ff7a59;--chip:#dcf3ee;--warn:#6b4700;--warnbg:#fff0bf;--r:22px;--sh:0 6px 22px rgb(10 80 120/.10)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Nunito,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--sea);font-weight:700}
+.hero{position:relative;background:linear-gradient(150deg,var(--deep) 0%,var(--sea) 55%,var(--sky) 100%);color:#fff;padding:14px 18px 92px;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-50px;top:-50px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#ffe39a,var(--sun) 70%);opacity:.95}
+.hero::after{content:"";position:absolute;left:-60px;bottom:30px;width:240px;height:240px;border-radius:50%;background:rgb(255 255 255/.07)}
+.in{max-width:760px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.top a{color:#fff;background:rgb(255 255 255/.18);padding:6px 15px;border-radius:99px;text-decoration:none;font-weight:800;font-size:14px}
+.top a.on{background:#fff;color:var(--deep)}
+.kicker{margin:0;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px;opacity:.85}
+h1{font-size:2.5rem;line-height:1.08;margin:6px 0 8px;font-weight:900;text-wrap:balance}
+.sub{margin:0;font-size:1.1rem;opacity:.95;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fact{background:rgb(255 255 255/.17);border:1px solid rgb(255 255 255/.28);border-radius:16px;padding:8px 14px;line-height:1.2}
+.fact b{display:block;font-size:1.3rem;font-weight:900}.fact span{font-size:.82rem;opacity:.9}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;display:block;z-index:1}
+main{max-width:760px;margin:0 auto;padding:6px 16px 40px}
+h2{font-size:1.5rem;line-height:1.2;font-weight:900;margin:38px 0 14px}
+h2::after{content:"";display:block;width:52px;height:6px;margin-top:8px;border-radius:6px;background:var(--sun)}
+h3{font-size:1.15rem;margin:0 0 4px;font-weight:900;line-height:1.25}
+p{margin:8px 0}.mut{color:var(--mut)}
+.alert{background:var(--warnbg);color:var(--warn);border-radius:var(--r);padding:16px 18px;margin:0 0 22px;box-shadow:var(--sh)}
 .alert a{color:inherit}
-ol.ruta{list-style:none;margin:16px 0 0;padding:0 0 0 22px;border-left:4px solid var(--road)}
-ol.ruta li{position:relative;padding:0 0 24px}
-ol.ruta li::before{content:"";position:absolute;left:-31px;top:4px;width:10px;height:10px;background:var(--bg);border:3px solid var(--road);border-radius:50%}
-ol.ruta li.drive{color:var(--mut)}ol.ruta li.drive::before{width:4px;height:4px;left:-28px;top:8px;background:var(--mut);border-color:var(--mut)}
-.hora{font:700 1.1rem var(--disp);color:var(--road);font-variant-numeric:tabular-nums}
-.bat{display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0;font-variant-numeric:tabular-nums}
-.bat span{background:var(--card);border:1px solid var(--line);padding:3px 9px;color:var(--fg)}
-.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-label{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}label input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--road)}
-pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);padding:12px;font:14px/1.5 var(--text)}
-button{font:600 14px var(--text);background:var(--road);color:var(--bg);border:0;padding:8px 14px;border-radius:4px;cursor:pointer}
-</style>
-<style>body{margin:0}ol.ruta p{margin:4px 0}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
-<style>
-/* paleta playera: mar, cielo y sol */
-:root{color-scheme:light;--bg:#eaf6fb;--card:#fff;--fg:#17324d;--mut:#4d6880;--line:#cde5f0;--road:#0a72a8;--warn:#6b4700;--warnbg:#fff0bf;--chip:#dcf3ee;--sun:#ffb938;--disp:Nunito,system-ui,sans-serif;--text:Nunito,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10222f;--card:#19313f;--fg:#e8f5fb;--mut:#a9c5d4;--line:#2c4a5c;--road:#6fd0f5;--warn:#ffe09a;--warnbg:#41351a;--chip:#1f4a47;color-scheme:dark}}
-body{background:var(--bg);font-size:16px}
-h1,h2,h3{font-weight:800}h1{font-size:2.1rem}h2{font-size:1.4rem;border:0;margin-top:30px}h3{font-size:1.15rem}
-h2::after{content:"";display:block;width:48px;height:5px;margin-top:6px;border-radius:5px;background:var(--sun)}
-ol.ruta{border-left:4px dotted var(--road);padding-left:18px}
-ol.ruta li{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
-ol.ruta li:last-child{margin-bottom:0}
-ol.ruta li::before{left:-29px;top:20px;width:12px;height:12px;background:var(--sun);border:3px solid var(--bg)}
-.hora{font:800 .95rem var(--text)}
-.bat span{background:var(--chip);border:0;border-radius:99px;padding:3px 12px;font-weight:600;color:var(--fg)}
-.alert{border:0;border-radius:16px}
-main>ul{background:var(--card);border-radius:16px;padding:14px 16px 14px 34px}main>ul li{margin:5px 0}
-main>p>a:only-child,main>h2>a{display:inline-block;text-decoration:none;font-weight:800}
-main>h2>a{background:var(--card);border-radius:16px;padding:14px 18px;box-shadow:0 2px 8px rgb(10 80 120/.09)}
-</style></head><body><main>
-<h1>Montevideo → Imbé en eléctrico</h1>
-<p class="mut">BYD Yuan Plus y GAC Aion V Max · enero 2027</p>
-<h2><a href="viaje.html">El viaje →</a></h2><p>Salimos el sábado 2 a las 8:00, hacemos 6 cargas, dormimos en Pelotas y llegamos el domingo 3 cerca de las 15:00.</p>
-<h2><a href="imbe.html">Qué hacer en Imbé →</a></h2><p>Supermercados, restaurantes, paseos, playa con niños, salud y cargadores.</p>
-</main></body></html>
+.mapa-g{margin:0 0 6px;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.mapa-g svg{display:block;width:100%;height:auto}
+.mapa-g figcaption{padding:10px 16px 14px;font-size:.9rem;color:var(--mut)}
+ol.ruta{list-style:none;margin:0;padding:0}
+ol.ruta>li{display:grid;grid-template-columns:46px 1fr;gap:12px;position:relative;padding-bottom:16px}
+ol.ruta>li::before{content:"";position:absolute;left:22px;top:46px;bottom:-2px;border-left:3px dotted #9fd3e8}
+ol.ruta>li:last-child::before{display:none}
+.ico{width:46px;height:46px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;font-size:22px;z-index:1;border:3px solid var(--chip)}
+.card{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh);min-width:0}
+.when{display:inline-block;background:#fff1c9;color:#7a5200;font-weight:900;border-radius:99px;padding:1px 12px;font-size:.88rem;margin-bottom:4px}
+.bat{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 4px}
+.bat span{background:var(--chip);border-radius:99px;padding:3px 13px;font-weight:800;font-size:.92rem}
+figure.tramo{margin:14px -18px -16px;background:#f2f9fc;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r);overflow:hidden}
+figure.tramo svg{display:block;width:100%;height:auto}
+figure.tramo figcaption{padding:10px 16px 14px;font-size:.9rem;color:var(--mut)}
+.panel{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+ul.check{list-style:none;padding:0!important}
+ul.check li{position:relative;padding-left:30px}
+ul.check li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--chip);color:var(--sea);font-weight:900;display:grid;place-items:center;font-size:13px}
+.grid{display:grid;gap:14px}
+@media(min-width:680px){.grid.two{grid-template-columns:1fr 1fr}h1{font-size:3.1rem}}
+.tile{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.tile ul{margin:6px 0 0;padding-left:20px}.tile li{margin:5px 0}
+.park{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
+.park .hd{background:linear-gradient(135deg,var(--sea),var(--sky));color:#fff;padding:14px 18px}
+.park .hd h3{color:#fff;margin:0}.park .hd span{font-size:.85rem;opacity:.92;font-weight:700}
+.park .bd{padding:12px 18px 16px}
+.park p{margin:6px 0}
+.tag{display:inline-block;background:var(--chip);border-radius:99px;padding:1px 11px;font-size:.82rem;font-weight:800;color:#0d5f57;margin:0 4px 0 0}
+a.pin{font-size:.85rem;white-space:nowrap;text-decoration:none;background:#e6f3fa;border-radius:99px;padding:1px 9px;margin-left:2px}
+.go{display:block;border-radius:26px;padding:22px 22px 24px;margin:0 0 16px;text-decoration:none;color:#fff;box-shadow:var(--sh);position:relative;overflow:hidden}
+.go.a{background:linear-gradient(135deg,var(--deep),var(--sea) 60%,var(--sky))}
+.go.b{background:linear-gradient(135deg,#ff8a5c,#ffb938)}
+.go .e{font-size:2.4rem;display:block}
+.go h2{margin:6px 0 4px;color:#fff}.go h2::after{background:#fff;opacity:.6}
+.go p{margin:0;opacity:.95;font-weight:600}
+.go .arrow{position:absolute;right:20px;bottom:18px;font-size:1.8rem;font-weight:900}
+footer{max-width:760px;margin:0 auto;padding:0 16px 44px;color:var(--mut);font-size:.88rem;text-align:center}
+</style></head><body>
+<header class="hero"><div class="in"><nav class="top"><a href="./" class=on>Inicio</a><a href="viaje.html">El viaje</a><a href="imbe.html">Qué hacer en Imbé</a></nav>
+<p class="kicker">BYD Yuan Plus y GAC Aion V Max · enero 2027</p><h1>Montevideo → Imbé en eléctrico</h1><p class="sub">Todo lo que necesitamos para ir, llegar y disfrutar.</p><div class="facts"><div class="fact"><b>941 km</b><span>Montevideo a Imbé</span></div><div class="fact"><b>2 autos</b><span>100% eléctricos</span></div></div></div><svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C150 60 300 0 450 24 C600 48 750 4 900 26 C1050 48 1130 20 1200 30 L1200 60 L0 60Z" fill="#eef8fc"/></svg></header>
+<main>
+<a class="go a" href="viaje.html"><span class="e">🚗</span><h2>El viaje</h2><p>Salimos el sábado 2 a las 8:00, hacemos 6 cargas, dormimos en Pelotas y llegamos el domingo 3 cerca de las 15:00. Con un mapa de cada tramo.</p><span class="arrow">→</span></a>
+<a class="go b" href="imbe.html"><span class="e">🏖️</span><h2>Qué hacer en Imbé</h2><p>Parques acuáticos, paseos, restaurantes, supermercados, playa con niños y salud.</p><span class="arrow">→</span></a>
+</main>
+<footer>Armado para nuestro viaje en dos autos eléctricos. Los datos salen de fuentes públicas y pueden cambiar: los confirmamos antes de salir.</footer>
+</body></html>
